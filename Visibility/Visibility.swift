@@ -39,15 +39,8 @@ extension View {
 
 // MARK: -
 
-private struct ContainerFrameKey: EnvironmentKey {
-    static let defaultValue: Binding<CGRect> = .constant(.zero)
-}
-
 extension EnvironmentValues {
-    fileprivate var containerFrame: Binding<CGRect> {
-        get { self[ContainerFrameKey.self] }
-        set { self[ContainerFrameKey.self] = newValue }
-    }
+    @Entry fileprivate var containerFrame: Binding<CGRect> = .constant(CGRect.zero)
 }
 
 // MARK: - View Modifiers
