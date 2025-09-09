@@ -5,12 +5,13 @@ struct ContentView: View {
         List(names) { name in
             if name.value == "Alpaca" {
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack {
+                    HStack(spacing: 0) {
                         NameView(name: name)
                         NameView(name: name)
                         NameView(name: name)
                     }
                 }
+                .listRowInsets(.init())
             } else {
                 NameView(name: name)
             }
@@ -70,6 +71,8 @@ struct NameView: View {
         .visibilityInContainerFrame {
             visibility = $0
         }
+
+        .listRowInsets(.init())
     }
 }
 
